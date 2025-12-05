@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florence Nightingale's Coxcomb: Interactive Redesign</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .course-info {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .stat-label {
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .viz-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        .reference {
+            font-size: 0.9em;
+            color: #666;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #95a5a6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Florence Nightingale's "Diagram of Causes of Mortality"<br>Interactive Redesign</h1>
+    <div class="subtitle">A Modern Interpretation Using Contemporary Interactive Methods</div>
+    
+    <div class="course-info">
+        <strong>Course:</strong> VandS 45550 - Information Visualization<br>
+        <strong>Assignment:</strong> Assignment 2 - Redesigning Historical Information Graphics<br>
+        <strong>Student:</strong> Zhiwen Cao <br>
+        <strong>Date:</strong> October 2025
+    </div>
+
+    <h2>📋 Executive Summary</h2>
+    <div class="highlight-box">
+        <p>This project presents a modern, interactive redesign of Florence Nightingale's famous 
+        <strong>"Diagram of the Causes of Mortality in the Army in the East"</strong> (1858). 
+        Using contemporary visualization techniques (Plotly + Python), this redesign preserves 
+        Nightingale's powerful narrative while adding interactivity, death rate analysis, and 
+        multiple analytical perspectives.</p>
+    </div>
+
+    <h2>🎯 Historical Context</h2>
+    
+    <h3>The Original Visualization</h3>
+    <p>During the Crimean War (1854-1856), Florence Nightingale collected systematic data proving that 
+    most British soldiers died from <strong>preventable diseases</strong>, not battle wounds. Her visualization 
+    demonstrated that after the <strong>Sanitary Commission</strong> arrived in March 1855, deaths plummeted dramatically.</p>
+
+    <div class="warning-box">
+        <h3>⚠️ Important Note on Terminology</h3>
+        <p>While commonly called the "coxcomb diagram," <strong>Florence Nightingale herself did not use this term 
+        for the chart</strong>. She used "coxcomb" to describe her entire printed booklet as the "colourful and 
+        ostentatious part" that would catch people's attention. The correct historical name is 
+        <strong>"Diagram of the Causes of Mortality in the Army in the East."</strong></p>
+    </div>
+
+    <h3>Why It Mattered</h3>
+    <p>Nightingale used this visualization to convince Queen Victoria and Parliament to reform military hospital 
+    procedures. She understood that <em>"statistics was not just numbers"</em> but about making facts comprehensible 
+    to decision-makers. Her work established the principle that <strong>data visualization can drive life-saving 
+    policy change</strong>.</p>
+
+    <h2>🎨 Design Rationale</h2>
+
+    <h3>Original Design Strengths</h3>
+    <ul>
+        <li><strong>Visual shock value:</strong> Disease wedges dramatically dwarf wound wedges</li>
+        <li><strong>Seasonal cycles:</strong> Circular layout naturally represents temporal patterns</li>
+        <li><strong>Before/after comparison:</strong> Two diagrams show reform impact</li>
+        <li><strong>Strategic simplification:</strong> Prioritized comprehension over mathematical precision</li>
+    </ul>
+
+    <h3>Challenges with the Original</h3>
+    <ul>
+        <li><strong>Static:</strong> Can't explore month-by-month progression</li>
+        <li><strong>Area perception:</strong> Hard to compare exact values</li>
+        <li><strong>No rate adjustment:</strong> Army size varied 6x (8,571 to 47,751 soldiers)</li>
+        <li><strong>Quadratic scaling:</strong> Circle wedges are hard to compare accurately</li>
+    </ul>
+
+    <h3>Modern Enhancements</h3>
+    <table>
+        <tr>
+            <th>Innovation</th>
+            <th>Purpose</th>
+            <th>Implementation</th>
+        </tr>
+        <tr>
+            <td><strong>Death Rates</strong></td>
+            <td>Account for changing army size</td>
+            <td>Annual rate per 1,000 soldiers</td>
+        </tr>
+        <tr>
+            <td><strong>Interactivity</strong></td>
+            <td>Exploration and details on demand</td>
+            <td>Tooltips, zoom, pan, hover</td>
+        </tr>
+        <tr>
+            <td><strong>Multiple Views</strong></td>
+            <td>Different analytical perspectives</td>
+            <td>Polar, time series, rates, comparison, dashboard</td>
+        </tr>
+        <tr>
+            <td><strong>Annotations</strong></td>
+            <td>Historical context</td>
+            <td>Mark Sanitary Commission arrival</td>
+        </tr>
+        <tr>
+            <td><strong>Statistical Analysis</strong></td>
+            <td>Quantify impact</td>
+            <td>Before/after comparison with percentages</td>
+        </tr>
+    </table>
+
+
+    <h2>📊 Interactive Visualizations</h2>
+    <p>The following five visualizations offer different perspectives on Nightingale's data, 
+    each revealing unique insights into the Crimean War mortality crisis.</p>
+    
+    <div class="viz-section">
+        <h3>Visualization 1: Interactive Polar Area Chart</h3>
+        <p>A modernized version of Nightingale's original design. <strong>Hover over the wedges</strong> 
+        to see exact death counts for each month. Notice how the blue (disease) wedges dramatically 
+        dwarf the red (wounds) wedges, especially in winter 1854-1855.</p>
+<div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.1.min.js" integrity="sha256-HUEFyfiTnZJxCxur99FjbKYTvKSzwDaD3/x5TqHpFu4=" crossorigin="anonymous"></script>                <div id="viz1" class="plotly-graph-div" style="height:700px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("viz1")) {                    Plotly.newPlot(                        "viz1",                        [{"marker":{"color":"rgba(135, 206, 250, 0.8)"},"name":"Preventable Diseases","r":{"dtype":"i2","bdata":"AQAMAAsAZwE8AxQD9wFMA70GyQpICLUE3QH8ASIDfgHjAb0AgACyAFsAKgAYAA8A"},"theta":["Apr 1854","May 1854","Jun 1854","Jul 1854","Aug 1854","Sep 1854","Oct 1854","Nov 1854","Dec 1854","Jan 1855","Feb 1855","Mar 1855","Apr 1855","May 1855","Jun 1855","Jul 1855","Aug 1855","Sep 1855","Oct 1855","Nov 1855","Dec 1855","Jan 1856","Feb 1856","Mar 1856"],"type":"barpolar"},{"marker":{"color":"rgba(255, 99, 71, 0.8)"},"name":"Wounds & Injuries","r":{"dtype":"i2","bdata":"AAAAAAAAAAABAFEAhAAfAXIAUwAqACAAMAAxANEAhgCkABQBNQAhABIAAgAAAAAA"},"theta":["Apr 1854","May 1854","Jun 1854","Jul 1854","Aug 1854","Sep 1854","Oct 1854","Nov 1854","Dec 1854","Jan 1855","Feb 1855","Mar 1855","Apr 1855","May 1855","Jun 1855","Jul 1855","Aug 1855","Sep 1855","Oct 1855","Nov 1855","Dec 1855","Jan 1856","Feb 1856","Mar 1856"],"type":"barpolar"},{"marker":{"color":"rgba(169, 169, 169, 0.8)"},"name":"Other Causes","r":{"dtype":"i2","bdata":"BQAJAAYAFwAeAEYAgABqAIMARAFpAawAOQAlAB8AIQAZABQAEgAgABwAMAATACMA"},"theta":["Apr 1854","May 1854","Jun 1854","Jul 1854","Aug 1854","Sep 1854","Oct 1854","Nov 1854","Dec 1854","Jan 1855","Feb 1855","Mar 1855","Apr 1855","May 1855","Jun 1855","Jul 1855","Aug 1855","Sep 1855","Oct 1855","Nov 1855","Dec 1855","Jan 1856","Feb 1856","Mar 1856"],"type":"barpolar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"legend":{"orientation":"h","yanchor":"bottom","y":-0.15,"xanchor":"center","x":0.5},"title":{"text":"Visualization 1: Interactive Polar Area Chart (Coxcomb)"},"height":700},                        {"responsive": true}                    )                };            </script>        </div></div>
+    <div class="viz-section">
+        <h3>Visualization 2: Death Rates per 1,000 Soldiers ⭐ Key Innovation</h3>
+        <p><strong>Critical insight:</strong> Army size varied from 8,571 to 47,751 soldiers. 
+        To accurately compare mortality, we must use <strong>annual death rates per 1,000 soldiers</strong> 
+        rather than absolute numbers.</p>
+        <p>At its peak (Jan 1855), the disease death rate was <strong>1285.8 per 1,000</strong> 
+        annually - meaning soldiers were <em>more likely to die than survive</em>!</p>
+<div>                            <div id="viz2" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("viz2")) {                    Plotly.newPlot(                        "viz2",                        [{"fill":"tozeroy","fillcolor":"rgba(135, 206, 250, 0.3)","line":{"color":"rgba(135, 206, 250, 1)","width":3},"name":"Disease Rate","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"ZmZmZmZm9j\u002fNzMzMzMwYQM3MzMzMzBJAAAAAAADAYkAAAAAAAKh1QDMzMzMzI3dAZmZmZmauckAAAAAAANyAQM3MzMzMFJBAMzMzMzMXlEDNzMzMzDyQQAAAAAAA5IJAAAAAAAAwZkCamZmZmXllQDMzMzMz825AAAAAAADgWkDNzMzMzDxgQAAAAAAAwEdAZmZmZmZmQEAzMzMzMzNMQM3MzMzMTDlAzczMzMzMJkBmZmZmZmYaQDMzMzMzMw9A"},"type":"scatter"},{"line":{"color":"rgba(255, 99, 71, 1)","width":3},"name":"Wound Rate","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZnZP83MzMzMDEBAmpmZmZnZSUAzMzMzM\u002fNcQJqZmZmZ2URAMzMzMzOzPkDNzMzMzEwwQJqZmZmZmSlAZmZmZmbmMUCamZmZmZkwQAAAAAAAIFBAmpmZmZnZQkDNzMzMzAxGQJqZmZmZWVFAMzMzMzMzK0AAAAAAAAAlQAAAAAAAABRAAAAAAAAA4D8AAAAAAAAAAAAAAAAAAAAA"},"type":"scatter"},{"line":{"color":"rgba(169, 169, 169, 1)","width":2},"name":"Other Rate","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAAHEBmZmZmZmYSQAAAAAAAAARAMzMzMzMzI0DNzMzMzMwnQDMzMzMzsztAzczMzMwMSUBmZmZmZmZFQAAAAAAAAEhAAAAAAAAAXkAzMzMzM4NhQAAAAAAAIFFAMzMzMzMzNUAAAAAAAAApQDMzMzMzMyNAmpmZmZmZIkDNzMzMzMwaQAAAAAAAABRAZmZmZmZmEkAzMzMzMzMkQDMzMzMzMx9AAAAAAAAAKkDNzMzMzMwUQDMzMzMzMyJA"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"red","dash":"dot"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":1000,"y1":1000,"yref":"y"},{"line":{"color":"green","dash":"dash","width":3},"type":"line","x0":"1855-03-01T00:00:00","x1":"1855-03-01T00:00:00","y0":0,"y1":1,"yref":"paper"}],"annotations":[{"showarrow":false,"text":"1,000 per 1,000 = 100% mortality","x":1,"xanchor":"right","xref":"x domain","y":1000,"yanchor":"bottom","yref":"y"},{"bgcolor":"rgba(255,255,255,0.8)","showarrow":false,"text":"Sanitary Commission\u003cbr\u003eArrives (March 1855)","x":"1855-03-01T00:00:00","y":1,"yanchor":"top","yref":"paper"}],"title":{"text":"Visualization 2: Death Rates per 1,000 Soldiers"},"xaxis":{"title":{"text":"Date"}},"yaxis":{"title":{"text":"Annual Deaths per 1,000 Soldiers"}},"height":550,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div></div>
+    <div class="viz-section">
+        <h3>Visualization 3: Absolute Deaths Over Time</h3>
+        <p>While rates are more accurate for comparison, absolute numbers show the human toll more viscerally. 
+        <strong>Notice the dramatic decline</strong> after the green line (March 1855), when the Sanitary Commission 
+        implemented hygiene reforms.</p>
+<div>                            <div id="viz3" class="plotly-graph-div" style="height:500px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("viz3")) {                    Plotly.newPlot(                        "viz3",                        [{"fill":"tozeroy","line":{"color":"rgba(135, 206, 250, 1)","width":3},"name":"Disease","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i2","bdata":"AQAMAAsAZwE8AxQD9wFMA70GyQpICLUE3QH8ASIDfgHjAb0AgACyAFsAKgAYAA8A"},"type":"scatter"},{"line":{"color":"rgba(255, 99, 71, 1)","width":3},"name":"Wounds","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i2","bdata":"AAAAAAAAAAABAFEAhAAfAXIAUwAqACAAMAAxANEAhgCkABQBNQAhABIAAgAAAAAA"},"type":"scatter"},{"line":{"color":"rgba(169, 169, 169, 1)","width":2},"name":"Other","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i2","bdata":"BQAJAAYAFwAeAEYAgABqAIMARAFpAawAOQAlAB8AIQAZABQAEgAgABwAMAATACMA"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"green","dash":"dash","width":3},"type":"line","x0":"1855-03-01T00:00:00","x1":"1855-03-01T00:00:00","y0":0,"y1":1,"yref":"paper"}],"annotations":[{"bgcolor":"rgba(255,255,255,0.8)","showarrow":false,"text":"Sanitary Commission","x":"1855-03-01T00:00:00","y":0.95,"yref":"paper"}],"title":{"text":"Visualization 3: Absolute Deaths Over Time"},"xaxis":{"title":{"text":"Date"}},"yaxis":{"title":{"text":"Number of Deaths"}},"height":500,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div></div>
+    <div class="viz-section">
+        <h3>Visualization 4: Before vs After - Quantifying the Impact</h3>
+        <p>This comparison <strong>quantifies exactly what Nightingale proved</strong>: sanitary reforms saved thousands of lives.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">905</div>
+                <div class="stat-label">Avg Disease Deaths/Month<br>BEFORE Reform</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">348</div>
+                <div class="stat-label">Avg Disease Deaths/Month<br>AFTER Reform</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">61.5%</div>
+                <div class="stat-label">Reduction in<br>Disease Deaths</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">7237+</div>
+                <div class="stat-label">Lives Saved<br>(estimated over 13 months)</div>
+            </div>
+        </div>
+<div>                            <div id="viz4" class="plotly-graph-div" style="height:500px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("viz4")) {                    Plotly.newPlot(                        "viz4",                        [{"marker":{"color":"rgba(220, 20, 60, 0.7)"},"name":"Before Reform","text":["905","67","108"],"textposition":"outside","x":["Disease","Wounds","Other"],"y":[904.7272727272727,67.27272727272727,108.45454545454545],"type":"bar","xaxis":"x","yaxis":"y"},{"marker":{"color":"rgba(46, 139, 87, 0.7)"},"name":"After Reform","text":["348","78","43"],"textposition":"outside","x":["Disease","Wounds","Other"],"y":[348.0,78.3076923076923,42.69230769230769],"type":"bar","xaxis":"x","yaxis":"y"},{"marker":{"color":"rgba(220, 20, 60, 0.7)"},"showlegend":false,"text":["461","26","42"],"textposition":"outside","x":["Disease","Wounds","Other"],"y":[461.0545454545454,26.245454545454546,42.209090909090904],"type":"bar","xaxis":"x2","yaxis":"y2"},{"marker":{"color":"rgba(46, 139, 87, 0.7)"},"showlegend":false,"text":["125","23","14"],"textposition":"outside","x":["Disease","Wounds","Other"],"y":[124.82307692307694,22.50769230769231,14.046153846153846],"type":"bar","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.45]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Deaths"}},"xaxis2":{"anchor":"y2","domain":[0.55,1.0]},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"title":{"text":"Rate per 1,000"}},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Average Monthly Deaths","x":0.225,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Average Death Rate (per 1,000)","x":0.775,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"title":{"text":"Visualization 4: Impact of Sanitary Reforms"},"height":500,"barmode":"group"},                        {"responsive": true}                    )                };            </script>        </div></div>
+    <div class="viz-section">
+        <h3>Visualization 5: Multi-Perspective Dashboard</h3>
+        <p>A comprehensive view combining four different analytical perspectives. This coordinated dashboard 
+        allows simultaneous comparison of rates, absolute numbers, army size, and compositional changes.</p>
+<div>                            <div id="viz5" class="plotly-graph-div" style="height:800px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("viz5")) {                    Plotly.newPlot(                        "viz5",                        [{"line":{"color":"rgba(135, 206, 250, 1)","width":2},"name":"Disease Rate","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"ZmZmZmZm9j\u002fNzMzMzMwYQM3MzMzMzBJAAAAAAADAYkAAAAAAAKh1QDMzMzMzI3dAZmZmZmauckAAAAAAANyAQM3MzMzMFJBAMzMzMzMXlEDNzMzMzDyQQAAAAAAA5IJAAAAAAAAwZkCamZmZmXllQDMzMzMz825AAAAAAADgWkDNzMzMzDxgQAAAAAAAwEdAZmZmZmZmQEAzMzMzMzNMQM3MzMzMTDlAzczMzMzMJkBmZmZmZmYaQDMzMzMzMw9A"},"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"rgba(255, 99, 71, 1)","width":2},"name":"Wound Rate","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACamZmZmZnZP83MzMzMDEBAmpmZmZnZSUAzMzMzM\u002fNcQJqZmZmZ2URAMzMzMzOzPkDNzMzMzEwwQJqZmZmZmSlAZmZmZmbmMUCamZmZmZkwQAAAAAAAIFBAmpmZmZnZQkDNzMzMzAxGQJqZmZmZWVFAMzMzMzMzK0AAAAAAAAAlQAAAAAAAABRAAAAAAAAA4D8AAAAAAAAAAAAAAAAAAAAA"},"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"rgba(135, 206, 250, 1)","width":2},"name":"Disease","showlegend":false,"x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i2","bdata":"AQAMAAsAZwE8AxQD9wFMA70GyQpICLUE3QH8ASIDfgHjAb0AgACyAFsAKgAYAA8A"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"line":{"color":"rgba(255, 99, 71, 1)","width":2},"name":"Wounds","showlegend":false,"x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i2","bdata":"AAAAAAAAAAABAFEAhAAfAXIAUwAqACAAMAAxANEAhgCkABQBNQAhABIAAgAAAAAA"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tozeroy","line":{"color":"rgba(100, 100, 100, 1)","width":2},"name":"Army Size","showlegend":false,"x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"i4","bdata":"eyEAACVbAACtbgAAMnAAACZ2AABSdgAAs3cAACh0AAALgAAAiX4AAMd4AACbdQAA\u002fH0AAJGKAADPlwAAl6YAAEauAACHugAABLcAAN2TAADRqAAAa6wAAJWrAAA8tAAA"},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"fillcolor":"rgba(135, 206, 250, 0.6)","name":"Disease %","showlegend":false,"stackgroup":"one","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"qqqqqqqqMEAkSZIkSZJMQC0tLS0tLVBA+Tos4ah+V0Do74GkCBlYQFJ26uzR+lRAsjfujiJ7UECC36iQsQ5RQFxlCpgP5FVAHcdxHMfJVUCi5g2VuQFVQEaAPqhiYVVAoaMCX1x9VEBFMIiSZmFVQKxLtmXpPVNAefl1BzBlUUAAAAAAAPhRQHL1g44KfENA0LLjOZUUUECPqCDbEFBSQDqZvkoYm1BAvelNb3rTRkD6gr6gL+hLQAAAAAAAAD5A"},"type":"scatter","xaxis":"x4","yaxis":"y4"},{"fillcolor":"rgba(255, 99, 71, 0.6)","showlegend":false,"stackgroup":"one","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkRcggVs29P54u\u002fwidQCFAzhSmY9VMMUD0zrj3hzM3QE70dG6vJRdAoNavFKj1BECwx\u002fChjKL6P946vPQ9KwJA0FGBL65+IECcU4erkX8gQK+8gKq9DjRA+c+apHNoOEB6nud5nmc4QFTgi6sfdExAKSDhJxeiOkA83ZofFikrQEBuXd4BRypAFrKQhSxkAUAAAAAAAAAAAAAAAAAAAAAA"},"type":"scatter","xaxis":"x4","yaxis":"y4"},{"fillcolor":"rgba(169, 169, 169, 0.6)","showlegend":false,"stackgroup":"one","x":["1854-04-01T00:00:00","1854-05-01T00:00:00","1854-06-01T00:00:00","1854-07-01T00:00:00","1854-08-01T00:00:00","1854-09-01T00:00:00","1854-10-01T00:00:00","1854-11-01T00:00:00","1854-12-01T00:00:00","1855-01-01T00:00:00","1855-02-01T00:00:00","1855-03-01T00:00:00","1855-04-01T00:00:00","1855-05-01T00:00:00","1855-06-01T00:00:00","1855-07-01T00:00:00","1855-08-01T00:00:00","1855-09-01T00:00:00","1855-10-01T00:00:00","1855-11-01T00:00:00","1855-12-01T00:00:00","1856-01-01T00:00:00","1856-02-01T00:00:00","1856-03-01T00:00:00"],"y":{"dtype":"f8","bdata":"VlVVVVXVVEDbtm3btm1FQKalpaWlpUFAa1A87XEVGEDRwLu+gPALQJ49Wh+n0R1AagyhYKDGMEAHZkeLYyMhQO215BBXmRpAddFFF110JED5sVLD4Z0sQBrv3EAbaihAKJFp2G6WI0B5VG6Ac+oYQBmlMPXlzAdAkSg19jALGEAxDMMwDMMNQNBRgS+ufhBAKykg4ScXIkBK3l8HY1YqQPnj1uUdcDRAIQtZyEIWSkAGfUFf0BdGQAAAAAAAgFFA"},"type":"scatter","xaxis":"x4","yaxis":"y4"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.45]},"yaxis":{"anchor":"x","domain":[0.625,1.0],"title":{"text":"Rate per 1,000"}},"xaxis2":{"anchor":"y2","domain":[0.55,1.0]},"yaxis2":{"anchor":"x2","domain":[0.625,1.0],"title":{"text":"Deaths"}},"xaxis3":{"anchor":"y3","domain":[0.0,0.45]},"yaxis3":{"anchor":"x3","domain":[0.0,0.375],"title":{"text":"Soldiers"}},"xaxis4":{"anchor":"y4","domain":[0.55,1.0]},"yaxis4":{"anchor":"x4","domain":[0.0,0.375],"title":{"text":"Percentage"}},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Death Rates (per 1,000)","x":0.225,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Absolute Deaths","x":0.775,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Army Size Over Time","x":0.225,"xanchor":"center","xref":"paper","y":0.375,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Percentage Composition","x":0.775,"xanchor":"center","xref":"paper","y":0.375,"yanchor":"bottom","yref":"paper"}],"title":{"text":"Visualization 5: Multi-Perspective Dashboard"},"height":800},                        {"responsive": true}                    )                };            </script>        </div></div>
+    <h2>🔍 Key Insights & Historical Significance</h2>
+
+    <h3>What the Data Reveals</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">2761</div>
+            <div class="stat-label">Peak Disease Deaths<br>(January 1855)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">1286</div>
+            <div class="stat-label">Peak Death Rate<br>(per 1,000 annually)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">23x</div>
+            <div class="stat-label">Disease killed 23x more<br>than wounds (before reform)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">80-90%</div>
+            <div class="stat-label">Disease as % of<br>all deaths</div>
+        </div>
+    </div>
+
+    <h3>The Crisis</h3>
+    <ul>
+        <li><strong>Peak mortality:</strong> January 1855 with 2,761 disease deaths in one month</li>
+        <li><strong>Winter deadliest:</strong> November 1854 - February 1855 saw catastrophic mortality</li>
+        <li><strong>Cold + poor sanitation + overcrowding</strong> = perfect storm for disease</li>
+        <li><strong>Army size varied:</strong> From 8,571 to 47,751 soldiers, making rates more meaningful than counts</li>
+    </ul>
+
+    <h3>The Solution</h3>
+    <ul>
+        <li><strong>61.5% reduction</strong> in disease deaths after reforms</li>
+        <li><strong>72.9% reduction</strong> in disease death rate</li>
+        <li><strong>Estimated 7237+ lives saved</strong> over 13 months after reforms</li>
+        <li><strong>Vindication of Nightingale's advocacy:</strong> Data proved sanitation saves lives</li>
+    </ul>
+
+    <h3>Nightingale's Genius</h3>
+    <ul>
+        <li><strong>Data collection:</strong> Systematic record-keeping was revolutionary for its time</li>
+        <li><strong>Visual communication:</strong> Made complex statistics comprehensible to non-experts</li>
+        <li><strong>Strategic advocacy:</strong> Used data to convince decision-makers (including Queen Victoria)</li>
+        <li><strong>Scientific rigor:</strong> Aware of visualization issues (scaling problems), redrew charts when needed</li>
+        <li><strong>Focus on action:</strong> Prioritized comprehension over mathematical perfection</li>
+    </ul>
+
+    <h2>💡 Design Improvements Over Original</h2>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Original (1858)</th>
+            <th>This Redesign (2025)</th>
+        </tr>
+        <tr>
+            <td><strong>Temporal View</strong></td>
+            <td>Static, two separate diagrams</td>
+            <td>Interactive, continuous time series</td>
+        </tr>
+        <tr>
+            <td><strong>Exact Values</strong></td>
+            <td>Hard to read from areas</td>
+            <td>Tooltips show precise numbers on hover</td>
+        </tr>
+        <tr>
+            <td><strong>Death Rates</strong></td>
+            <td>Not prominently shown</td>
+            <td>Dedicated view adjusting for army size</td>
+        </tr>
+        <tr>
+            <td><strong>Comparison</strong></td>
+            <td>Side-by-side static diagrams</td>
+            <td>Interactive before/after with statistics</td>
+        </tr>
+        <tr>
+            <td><strong>Exploration</strong></td>
+            <td>None (static print)</td>
+            <td>Zoom, pan, hover, filter</td>
+        </tr>
+        <tr>
+            <td><strong>Context</strong></td>
+            <td>Separate accompanying text</td>
+            <td>Annotations embedded in charts</td>
+        </tr>
+        <tr>
+            <td><strong>Perspectives</strong></td>
+            <td>One chart type (polar)</td>
+            <td>5 coordinated views</td>
+        </tr>
+    </table>
+
+    <h3>What We Preserve</h3>
+    <ul>
+        <li><strong>The message:</strong> Disease >> Wounds (preventable deaths matter most)</li>
+        <li><strong>Visual drama:</strong> Blue areas still dominate dramatically in polar chart</li>
+        <li><strong>Seasonal cycles:</strong> Circular and temporal patterns remain visible</li>
+        <li><strong>Color scheme:</strong> Inspired by Nightingale's original palette</li>
+        <li><strong>Respect for data:</strong> Accurate, verified historical numbers</li>
+        <li><strong>Focus on reform:</strong> Before/after comparison remains central</li>
+    </ul>
+
+    <h2>🎓 Conclusion</h2>
+    <p>Florence Nightingale didn't just create a pretty chart - she <strong>used data to save lives</strong>. 
+    Her "Diagram of the Causes of Mortality" proved that:</p>
+    <ul>
+        <li>Most soldier deaths were <strong>preventable</strong></li>
+        <li>Sanitary conditions <strong>directly impacted survival</strong></li>
+        <li>Data visualization could <strong>drive policy change</strong></li>
+        <li>"Statistics was not just numbers" - it was about <strong>making facts understood</strong></li>
+    </ul>
+
+    <p>This redesign honors her legacy by using modern tools to amplify her message: 
+    <strong>When we make data visible and comprehensible, we empower action that saves lives.</strong></p>
+
+    <h2>📚 References</h2>
+    
+    <h3>Historical Sources</h3>
+    <div class="reference">
+        1. Nightingale, F. (1858). <em>Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army.</em>
+    </div>
+    <div class="reference">
+        2. Small, H. (1998). "Florence Nightingale's statistical diagrams." York University Statistical History Archive.
+    </div>
+    <div class="reference">
+        3. Friendly, M. <em>HistData R Package</em> - Nightingale dataset with verified historical data.
+    </div>
+
+    <h3>Online Resources</h3>
+    <div class="reference">
+        4. <strong>Florence Nightingale Avenging Angel</strong> - Biography and diagram details<br>
+        http://www.florence-nightingale-avenging-angel.co.uk/?page_id=2382
+    </div>
+    <div class="reference">
+        5. <strong>Understanding Uncertainty</strong> - Terminology clarification (coxcomb vs. diagram)<br>
+        https://understandinguncertainty.org/coxcombs
+    </div>
+    <div class="reference">
+        6. <strong>York University</strong> - Historical statistics archive<br>
+        https://www.york.ac.uk/depts/maths/histstat/small.htm
+    </div>
+    <div class="reference">
+        7. <strong>EagerEyes.org</strong> - Analysis of Nightingale's visualization techniques<br>
+        https://eagereyes.org/blog/2009/shining-a-light-on-data-florence-nightingale
+    </div>
+    <div class="reference">
+        8. <strong>R Documentation</strong> - HistData Nightingale dataset<br>
+        https://rdrr.io/cran/HistData/man/Nightingale.html
+    </div>
+
+    <h3>Visualization Theory</h3>
+    <div class="reference">
+        9. Tufte, E. R. (2001). <em>The Visual Display of Quantitative Information</em> (2nd ed.).
+    </div>
+    <div class="reference">
+        10. Few, S. (2012). <em>Show Me the Numbers: Designing Tables and Graphs to Enlighten</em> (2nd ed.).
+    </div>
+
+    <h2>🛠️ Technical Implementation</h2>
+    <p><strong>Tools Used:</strong> Python 3.12, Pandas 1.3+, Plotly 5.0+</p>
+    <p><strong>Data Source:</strong> R HistData package, cross-verified with multiple historical sources</p>
+    <p><strong>Visualization Library:</strong> Plotly (chosen for rich interactivity and Python integration)</p>
+    <p><strong>Code Repository:</strong> Available upon request</p>
+
+    <div class="footer">
+        <p><strong>Assignment 2 - Information Visualization</strong></p>
+        <p>VandS 45550 | October 2025</p>
+        <p>This is an educational project demonstrating modern interactive visualization techniques 
+        applied to historical data.</p>
+        <p>Historical data is in the public domain. Visualizations and analysis © [Your Name], 2025</p>
+        <hr style="margin: 20px 0;">
+        <p style="font-size: 0.9em;">✅ All 5 visualizations are fully interactive - hover, zoom, and explore!</p>
+    </div>
+</div>
+</body>
+</html>
